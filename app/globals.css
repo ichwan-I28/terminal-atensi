@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Same brand tokens as atensi.markets' styles/atensi.css :root — copied
+   here as literal values, not imported, since this app no longer shares a
+   codebase with the marketing site (separate repo, same reasoning as the
+   atensi.generate split before it). If the brand palette changes on
+   atensi.markets, it has to change here too by hand — there's no single
+   source of truth shared between the two anymore. */
+:root {
+  --at-base: #1b1810;
+  --at-surface: #262115;
+  --at-surface-2: #2f2a1b;
+  --at-line: #514a34;
+  --at-line-hot: #6e6543;
+  --at-ink: #eae5d5;
+  --at-ink-dim: #9c947a;
+  --at-acid: #e9ff1f;
+  --at-down: #f87171;
+  --at-banner-h: 34px;
+}
+
+/* Reskin the terminal to the atensi.markets brand tokens instead of
+   Tailwind's stock black/zinc/emerald palette. This is a `@theme`
+   override, not a markup rewrite: every `bg-black`, `border-zinc-800`,
+   `text-emerald-400` class already used across the terminal components
+   keeps working unchanged, it just resolves to a different color now. */
+@theme {
+  --color-black: var(--at-base);
+  --color-zinc-950: var(--at-surface);
+  --color-zinc-900: var(--at-surface-2);
+  --color-zinc-800: var(--at-line);
+  --color-zinc-700: var(--at-line-hot);
+  --color-zinc-600: color-mix(in srgb, var(--at-ink-dim) 70%, var(--at-surface));
+  --color-zinc-500: var(--at-ink-dim);
+  --color-zinc-400: color-mix(in srgb, var(--at-ink) 60%, var(--at-ink-dim));
+  --color-zinc-300: color-mix(in srgb, var(--at-ink) 85%, var(--at-ink-dim));
+  --color-zinc-200: var(--at-ink);
+  --color-zinc-100: var(--at-ink);
+
+  --color-emerald-300: var(--at-acid);
+  --color-emerald-400: var(--at-acid);
+  --color-emerald-500: color-mix(in srgb, var(--at-acid) 85%, black);
+  --color-emerald-600: color-mix(in srgb, var(--at-acid) 70%, black);
+
+  --color-red-400: var(--at-down);
+
+  --font-mono: var(--at-font-mono), ui-monospace, monospace;
+}
+
+/* Construction-notice banner — ported from atensi.markets' root layout so
+   this deploy carries the same "still under construction" disclaimer.
+   Sticky, not fixed: sits in normal flow so GridShell's own height calc
+   (h-[calc(100vh-var(--at-banner-h))]) still lines up. */
+.at-construction-banner {
+  position: sticky;
+  top: 0;
+  z-index: 150;
+  height: var(--at-banner-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: var(--at-acid);
+  color: var(--at-base);
+  font-family: var(--at-font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
